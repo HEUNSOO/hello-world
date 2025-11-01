@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高级SEM数据模拟器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h2>高级SEM数据模拟器</h2>
+            <div class="panel">
+                <h3>控制面板</h3>
+                <div class="form-group">
+                    <label for="rstudio-path">RStudio路径:</label>
+                    <input type="text" id="rstudio-path" value="C:\Program Files\RStudio\rstudio.exe">
+                    <button>浏览</button>
+                </div>
+                <div class="form-group">
+                    <label for="mplus-path">Mplus路径:</label>
+                    <input type="text" id="mplus-path" value="F:\Mplus\Mpluswin.exe">
+                    <button>浏览</button>
+                </div>
+                <div class="form-group">
+                    <label for="variables">变量及题目数量 (每行一个或用空格分隔, 格式:变量名 数量):</label>
+                    <textarea id="variables" rows="4">忠诚度 4
+幸福度 4
+满意度 4</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="paths">路径关系 (每行一条或用空格分隔, 格式:变量1→变量2 [正/负]):</label>
+                    <textarea id="paths" rows="4">幸福度→忠诚度[负]
+幸福度→满意度
+忠诚度→满意度</textarea>
+                </div>
+            </div>
+            <div class="advanced-settings">
+                <h3>高级设置</h3>
+                <div class="form-group">
+                    <label for="sample-size">样本量:</label>
+                    <input type="number" id="sample-size" value="345">
+                    <label for="noise-level">噪点大小:</label>
+                    <input type="number" id="noise-level" step="0.1" value="0.4">
+                    <input type="checkbox" id="include-mplus" checked>
+                    <label for="include-mplus">包含Mplus代码</label>
+                </div>
+            </div>
+            <div class="actions">
+                <button id="generate-btn">生成代码和模型图</button>
+                <button id="show-actions-btn">显示操作按钮</button>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="tabs">
+                <button class="tab-link active" onclick="openTab(event, 'r-code')">R代码</button>
+                <button class="tab-link" onclick="openTab(event, 'mplus-code')">Mplus代码</button>
+                <button class="tab-link" onclick="openTab(event, 'model-diagram')">模型图</button>
+                <button class="tab-link" onclick="openTab(event, 'mplus-results')">Mplus结果</button>
+            </div>
+            <div id="r-code" class="tab-content" style="display: block;">
+                <pre><code><!-- R code will be displayed here --></code></pre>
+            </div>
+            <div id="mplus-code" class="tab-content">
+                <pre><code><!-- Mplus code will be displayed here --></code></pre>
+            </div>
+            <div id="model-diagram" class="tab-content">
+                <div id="graph-container"></div>
+            </div>
+            <div id="mplus-results" class="tab-content">
+                <pre><code><!-- Mplus results will be displayed here --></code></pre>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.23.0/cytoscape.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
